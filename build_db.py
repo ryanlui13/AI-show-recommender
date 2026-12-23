@@ -45,7 +45,7 @@ print("⚡ Step 3: Streaming 'title.ratings.tsv.gz' into SQL in small chunks..."
 valid_tconsts = set()
 for chunk in pd.read_csv(ratings_tsv_path, sep='\t', chunksize=20000, low_memory=False):
     chunk['numVotes'] = pd.to_numeric(chunk['numVotes'], errors='coerce').fillna(0)
-    chunk = chunk[chunk['numVotes'] >= 1000]
+    chunk = chunk[chunk['numVotes'] >= 10000]
 
     if chunk.empty:
         continue 
